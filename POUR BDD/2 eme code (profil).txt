@@ -1,0 +1,17 @@
+INSERT INTO profiles (user_id, profile_name, kids, connected, profile_image)
+SELECT 
+    u.ID, 
+    p.profile_name, 
+    p.kids, 
+    p.connected, 
+    p.profile_image
+FROM wp_users u
+JOIN (
+    SELECT 'Profil 1' AS profile_name, 0 AS kids, 0 AS connected, 'assets/images/profiles/profil_default.jpg' AS profile_image
+    UNION ALL
+    SELECT 'Profil 2', 0, 0, 'assets/images/profiles/profil_default.jpg'
+    UNION ALL
+    SELECT 'Profil 3', 0, 0, 'assets/images/profiles/profil_default.jpg'
+    UNION ALL
+    SELECT 'Kids Profile', 1, 0, 'assets/images/profiles/profil_default_kids.jpg'
+) p;

@@ -1,0 +1,46 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // Le plugin Gradle Flutter doit être appliqué après les plugins Android et Kotlin.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    // Définir le namespace directement ici
+    namespace = "com.studx.studx_app"
+
+    compileSdkVersion 34 // Mise à jour vers SDK 34
+
+    defaultConfig {
+        // Assurez-vous que l'application ID correspond à votre namespace
+        applicationId = "com.studx.studx_app"
+        minSdkVersion flutter.minSdkVersion // Assurez-vous que cette version correspond à vos besoins (minimum 19 pour WebView)
+        targetSdkVersion 34 // Mise à jour vers SDK 34
+        versionCode flutter.versionCode
+        versionName flutter.versionName
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+
+    buildTypes {
+        release {
+            // Configurez la signature du build pour la release ici
+            // Remplacer signingConfigs.debug par un fichier de configuration spécifique à la release si nécessaire
+            signingConfig = signingConfigs.debug // Pour le débogage en mode release, ajuster selon votre besoin réel.
+        }
+    }
+
+    // Vous pouvez également ajouter des configurations supplémentaires si vous utilisez le NDK.
+    ndkVersion '23.1.7779620' // Spécifiez votre version NDK ici, si nécessaire
+}
+
+flutter {
+    source = "../.." // Référez-vous à la source Flutter relative au répertoire
+}

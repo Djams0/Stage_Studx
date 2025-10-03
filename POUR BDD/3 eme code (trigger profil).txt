@@ -1,0 +1,20 @@
+DELIMITER $$
+
+CREATE TRIGGER after_user_insert
+AFTER INSERT ON wp_users
+FOR EACH ROW
+BEGIN
+    -- Insérer 3 profils standards
+    INSERT INTO profiles (user_id, profile_name, kids, connected, profile_image) 
+    VALUES 
+        (NEW.ID, CONCAT(NEW.display_name, ' Profile 1'), 0, 0, 'assets/images/profiles/profil_default.jpg'),
+        (NEW.ID, CONCAT(NEW.display_name, ' Profile 2'), 0, 0, 'assets/images/profiles/profil_default.jpg'),
+        (NEW.ID, CONCAT(NEW.display_name, ' Profile 3'), 0, 0, 'assets/images/profiles/profil_default.jpg');
+
+    -- Insérer le profil Kids
+    INSERT INTO profiles (user_id, profile_name, kids, connected, profile_image) 
+    VALUES 
+        (NEW.ID, CONCAT(NEW.display_name, ' Kids'), 1, 0, 'assets/images/profiles/profil_default_kids.jpg');
+END$$
+
+DELIMITER ;

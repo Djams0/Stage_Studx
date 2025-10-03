@@ -1,0 +1,2 @@
+C:/Users/manso/AndroidStudioProjects/Studx/android/app/.cxx/RelWithDebInfo/2b3y1n3x/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/manso/AndroidStudioProjects/Studx/android/app/.cxx/RelWithDebInfo/2b3y1n3x/arm64-v8a/CMakeFiles/rebuild_cache.dir
